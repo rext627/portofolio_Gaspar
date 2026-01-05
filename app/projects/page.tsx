@@ -15,8 +15,8 @@ export default function ProjectsPage() {
   }, []);
 
   const filtered = useMemo(() => {
+    const q = query.toLowerCase().trim();
     return projects.filter((p) => {
-      const q = query.toLowerCase();
       const matchQuery =
         !q ||
         p.title.toLowerCase().includes(q) ||
@@ -24,7 +24,6 @@ export default function ProjectsPage() {
         p.tags.some((t) => t.toLowerCase().includes(q));
 
       const matchTag = !tag || p.tags.includes(tag);
-
       return matchQuery && matchTag;
     });
   }, [query, tag]);
@@ -36,7 +35,6 @@ export default function ProjectsPage() {
         Filter project berdasarkan kebutuhan atau teknologi.
       </p>
 
-      {/* Search + filter */}
       <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <input
           value={query}
@@ -73,7 +71,6 @@ export default function ProjectsPage() {
         </div>
       </div>
 
-      {/* Results */}
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {filtered.map((p) => (
           <Link

@@ -23,7 +23,6 @@ export default async function ProjectDetail({
       </h1>
       <p className="mt-3 text-white/70">{project.desc}</p>
 
-      {/* Tags */}
       <div className="mt-5 flex flex-wrap gap-2">
         {project.tags.map((t) => (
           <span
@@ -35,7 +34,6 @@ export default async function ProjectDetail({
         ))}
       </div>
 
-      {/* Links */}
       <div className="mt-6 flex flex-wrap gap-3">
         {project.link && (
           <a
@@ -57,7 +55,6 @@ export default async function ProjectDetail({
         )}
       </div>
 
-      {/* Highlights */}
       <section className="mt-10 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
         <h2 className="text-sm font-semibold">Highlights</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-white/70">
@@ -67,13 +64,12 @@ export default async function ProjectDetail({
         </ul>
       </section>
 
-      {/* Screenshots */}
       {project.screenshots?.length ? (
         <section className="mt-6 rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
           <h2 className="text-sm font-semibold">Screenshots</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             {project.screenshots.map((src) => (
-              // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={src}
                 src={src}

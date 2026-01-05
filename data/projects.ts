@@ -11,7 +11,7 @@ export type Project = {
   highlights: string[];
   link?: string;
   github?: string;
-  screenshots?: string[]; // path di /public/projects/...
+  screenshots?: string[];
 };
 
 export const projects: Project[] = [

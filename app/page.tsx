@@ -78,12 +78,12 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ✅ Step 5: Recommender widget */}
+        {/* Recommender */}
         <RecommendWidget />
-      </section>
 
-      {/* Anchor target for contact */}
-      <div id="contact" className="h-10" />
+        {/* Anchor target for contact */}
+        <div id="contact" className="h-10" />
+      </section>
     </main>
   );
 }

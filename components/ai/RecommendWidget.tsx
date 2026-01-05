@@ -95,7 +95,9 @@ export default function RecommendWidget() {
               >
                 <div className="text-sm font-semibold">{p.title}</div>
                 <div className="mt-1 text-xs text-white/70">{p.desc}</div>
-                <div className="mt-2 text-xs text-white/50">{p.reason}</div>
+                <div className="mt-2 text-xs text-white/50">
+                  {(p as any).reason}
+                </div>
 
                 <div className="mt-3 flex flex-wrap gap-2">
                   {p.tags.slice(0, 4).map((t) => (

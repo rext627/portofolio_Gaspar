@@ -9,8 +9,8 @@ export const kb = {
     "Terbiasa maintain dan modernisasi project CodeIgniter 3.",
   ],
   contact: {
-    email: "gaspar.ferdiansyah@gmail.com",
-    whatsapp: "+6282175280763",
+    email: "you@example.com",
+    whatsapp: "+62xxxxxxxxxxx",
   },
   faqs: [
     {

@@ -20,12 +20,11 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-
     if (message.length > 800) {
       return NextResponse.json({ error: "message too long" }, { status: 400 });
     }
 
-    // ✅ Shortcut: rekomendasi project langsung (tanpa OpenAI)
+    // Shortcut: rekomendasi project tanpa OpenAI
     const rec = recommendForChat(message);
     if (rec && rec.length) {
       const lines = rec.map((p, i) => {
@@ -40,7 +39,6 @@ export async function POST(req: Request) {
       });
     }
 
-    // System prompt: dibatasi hanya soal portofolio
     const system = `
 Kamu adalah asisten portofolio untuk ${kb.name}.
 Kamu hanya boleh menjawab tentang:

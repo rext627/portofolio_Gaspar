@@ -14,7 +14,7 @@ export default function ChatPanel({
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "bot",
-      text: "Hi! Kamu bisa tanya tentang skill, project, atau kontak saya.\nCoba: “Skill kamu apa?”",
+      text: "Hi! Kamu bisa tanya tentang skill, project, atau kontak saya.\nCoba: “Project yang cocok untuk client?”",
     },
   ]);
   const [input, setInput] = useState("");
@@ -27,26 +27,21 @@ export default function ChatPanel({
   if (!open) return null;
 
   function renderText(text: string) {
-    // 1) escape HTML (anti XSS)
     const escaped = text
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
 
-    // 2) linkify absolute + relative links
     const linkified = escaped
-      // absolute urls
       .replace(
         /(https?:\/\/[^\s<]+)/g,
         '<a class="underline text-white/90 hover:text-white" href="$1" target="_blank" rel="noreferrer">$1</a>'
       )
-      // relative /projects/...
       .replace(
         /(^|\s)(\/projects\/[a-z0-9-]+)/gi,
         '$1<a class="underline text-white/90 hover:text-white" href="$2">$2</a>'
       );
 
-    // 3) newline => <br/>
     return linkified.replace(/\n/g, "<br/>");
   }
 
@@ -74,7 +69,6 @@ export default function ChatPanel({
         { role: "bot", text: reply || "Maaf, saya belum bisa menjawab itu." },
       ]);
     } catch {
-      // fallback offline
       const { answerFromKB } = await import("@/lib/chat-engine");
       const reply = answerFromKB(text);
       setMessages((m) => [...m, { role: "bot", text: reply }]);
@@ -84,7 +78,6 @@ export default function ChatPanel({
   return (
     <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-3rem)]">
       <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0B1020]/80 shadow-2xl backdrop-blur">
-        {/* header */}
         <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
           <div>
             <div className="text-sm font-semibold">Ask about me ✨</div>
@@ -100,7 +93,6 @@ export default function ChatPanel({
           </button>
         </div>
 
-        {/* messages */}
         <div className="max-h-[360px] overflow-y-auto px-4 py-4">
           <div className="grid gap-3">
             {messages.map((m, idx) => (
@@ -123,7 +115,6 @@ export default function ChatPanel({
           </div>
         </div>
 
-        {/* input */}
         <div className="border-t border-white/10 p-3">
           <div className="flex gap-2">
             <input
