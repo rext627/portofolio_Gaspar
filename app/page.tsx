@@ -1,5 +1,6 @@
 import Link from "next/link";
 import RecommendWidget from "@/components/ai/RecommendWidget";
+import ContactForm from "@/components/contact/ContactForm";
 
 export default function Home() {
   return (
@@ -80,6 +81,7 @@ export default function Home() {
 
         {/* Recommender */}
         <RecommendWidget />
+        <ContactForm />
 
         {/* Anchor target for contact */}
         <div id="contact" className="h-10" />
