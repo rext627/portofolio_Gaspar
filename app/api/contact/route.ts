@@ -3,20 +3,26 @@ import { Resend } from "resend";
 
 export const runtime = "nodejs";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 function isEmail(s: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 }
 
 export async function GET() {
-  // test cepat: http://localhost:3000/api/contact
-  return NextResponse.json({ ok: true, route: "/api/contact" });
+  // jangan pernah crash build kalau env belum ada
+  return NextResponse.json({
+    ok: true,
+    route: "/api/contact",
+    hasResendKey: Boolean(process.env.RESEND_API_KEY),
+  });
 }
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
+
+    // honeypot (kalau kamu pakai)
+    const company = String(body?.company ?? "").trim();
+    if (company) return NextResponse.json({ ok: true });
 
     const name = String(body?.name ?? "")
       .trim()
@@ -34,7 +40,6 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-
     if (!isEmail(email)) {
       return NextResponse.json({ error: "Email tidak valid" }, { status: 400 });
     }
@@ -57,6 +62,9 @@ export async function POST(req: Request) {
       );
     }
 
+    // ✅ inisialisasi DI SINI (bukan top-level)
+    const resend = new Resend(apiKey);
+
     await resend.emails.send({
       from: fromEmail,
       to: [toEmail],
@@ -68,16 +76,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (err: any) {
     console.error("CONTACT ERROR:", err);
-
-    // Resend sering punya error code/message yang jelas
-    const detail =
-      err?.message ||
-      err?.error?.message ||
-      err?.response?.data?.message ||
-      String(err);
-
     return NextResponse.json(
-      { error: "Failed to send email", detail },
+      { error: "Failed to send email", detail: err?.message ?? String(err) },
       { status: 500 }
     );
   }
