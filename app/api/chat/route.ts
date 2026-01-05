@@ -9,6 +9,9 @@ const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+// Cost/Safety guard keywords
+const blocked = ["password", "crack", "hack", "carding"];
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
@@ -20,11 +23,21 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
+
     if (message.length > 800) {
       return NextResponse.json({ error: "message too long" }, { status: 400 });
     }
 
-    // Shortcut: rekomendasi project tanpa OpenAI
+    // ✅ Guard harus DI DALAM POST (setelah message ada)
+    const lower = message.toLowerCase();
+    if (blocked.some((w) => lower.includes(w))) {
+      return NextResponse.json({
+        reply:
+          "Maaf, saya tidak bisa membantu untuk topik itu. Kamu bisa tanya tentang portofolio saya ya.",
+      });
+    }
+
+    // ✅ Shortcut: rekomendasi project tanpa OpenAI (hemat cost)
     const rec = recommendForChat(message);
     if (rec && rec.length) {
       const lines = rec.map((p, i) => {
@@ -60,7 +73,7 @@ Knowledge:
     const completion = await client.chat.completions.create({
       model: "gpt-4.1-mini",
       temperature: 0.4,
-      max_tokens: 250,
+      max_tokens: 180, // ✅ lebih hemat dari 250
       messages: [
         { role: "system", content: system },
         { role: "user", content: message },
